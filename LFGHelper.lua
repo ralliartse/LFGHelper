@@ -1,4 +1,4 @@
-local db_version = 1180
+local db_version = 1181
 
 -- Keywords to detect LFG/LFM
 local keywords = {
@@ -72,7 +72,10 @@ function UpdateMainFrame()
     local rowHeight = 30
     local currentY = -10
     local rowCount = 0
-    contentFrame:SetWidth(640)
+    local frameWidth = LFGHelperFrame:GetWidth()
+    local contentPadding = 65
+    local totalWidth = frameWidth - contentPadding
+    contentFrame:SetWidth(frameWidth - contentPadding)
 
     -- Loop through visible instances
     for instanceName, isVisible in pairs(LFGHelperVisibleInstances) do
@@ -82,14 +85,18 @@ function UpdateMainFrame()
                 if instanceName == sanitizedPostingInstance then
                     -- Create row frame
                     local rowFrame = CreateFrame("Frame", nil, contentFrame)
-                    rowFrame:SetWidth(590)
+                    -- 
+                    rowFrame:SetWidth(totalWidth)
                     rowFrame:SetHeight(rowHeight)
                     rowFrame:SetPoint("TOPLEFT", 0, currentY)
-                    currentY = currentY - rowHeight - 5
+                    currentY = currentY - rowHeight - 10    
                     rowCount = rowCount + 1
-
-                    local senderWidth, instanceWidth, textWidth, timeWidth = 60, 100, 340, 60
-
+                    -- Get the width of the window dynamically
+                    
+                    local senderWidth, instanceWidth, timeWidth = 60, 100, 60
+                    local buttonWidth = 60
+                    local padding = 10 * 4
+                    local textWidth = totalWidth - (buttonWidth + senderWidth + instanceWidth + timeWidth + padding)
                     -- Button (Invite or Whisper)
                     local button = CreateFrame("Button", nil, rowFrame, "UIPanelButtonTemplate")
                     button:SetWidth(60)
@@ -392,11 +399,13 @@ function LFGHelper_OnLoad()
         LFGHelperInstancesDBVersion = db_version
         LFGHelperInstancesDB = {
             { instanceName = "Ragefire Chasm", type = "dungeon", acronym = {"rfc", "ragefire"}, show = false },
+            { instanceName = "Frostmane Hollow", type = "dungeon", acronym = {"fh", "frostmane", "hollow"}, show = false },
             { instanceName = "The Deadmines", type = "dungeon", acronym = {"deadmines", "deadmine"}, show = false },
             { instanceName = "Wailing Caverns", type = "dungeon", acronym = {"wc", "wailing"}, show = false },
             { instanceName = "Shadowfang Keep", type = "dungeon", acronym = {"sfk"}, show = false },
             { instanceName = "Blackfathom Deeps", type = "dungeon", acronym = {"bfd"}, show = false },
             { instanceName = "The Stockade", type = "dungeon", acronym = {"stockade"}, show = false },
+            { instanceName = "Windhorn Canyon", type = "dungeon", acronym = {"windhorn", "canyon", "wind"}, show = false },
             { instanceName = "Dragonmaw Retreat", type = "dungeon", acronym = {"dragonmaw", "retreat"}, show = false },
             { instanceName = "Gnomeregan", type = "dungeon", acronym = {"gnome", "gnomeregan"}, show = false },
             { instanceName = "Razorfen Kraul", type = "dungeon", acronym = {"rfk", "kraul"}, show = false },
@@ -433,7 +442,8 @@ function LFGHelper_OnLoad()
             { instanceName = "Onyxia", type = "raid", acronym = {"ony", "onyxia"}, show = false },
             { instanceName = "Zul'Gurub", type = "raid", acronym = {"zg", "gurub"}, show = false },
             { instanceName = "Naxxramas", type = "raid", acronym = {"naxx"}, show = false },
-            { instanceName = "Ahn'Qiraj", type = "raid", acronym = {"aq", "ahn"}, show = false }
+            { instanceName = "Ahn'Qiraj", type = "raid", acronym = {"aq", "ahn"}, show = false },
+            { instanceName = "Timbermaw Hold", type = "raid", acronym = {"th", "timber", "timbermaw"}, show = false }
         }
     end
 

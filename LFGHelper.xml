@@ -3,6 +3,7 @@
     xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
 
     <Frame name="LFGHelperFrame" parent="UIParent" hidden="true" movable="true" resizable="true" enableMouse="true" clampedToScreen="true">
+        <FrameStrata>MEDIUM</FrameStrata>
         <Size>
             <AbsDimension x="620" y="400" />
         </Size>
@@ -69,6 +70,7 @@
                             LFGHelperFilterFrame:Hide();
                         else
                             LFGHelperFilterFrame:Show();
+                            LFGHelperFilterFrame:Raise();
                         end
                     </OnClick>
                 </Scripts>
@@ -88,6 +90,7 @@
                             LFGHelperOptionFrame:Hide();
                         else
                             LFGHelperOptionFrame:Show();
+                            LFGHelperOptionFrame:Raise();
                         end
                     </OnClick>
                 </Scripts>
@@ -119,7 +122,7 @@
                 </Anchors>
                 <ScrollChild>
                     <Frame name="LFGHelperScrollContent">
-                        <Size><AbsDimension x="440" y="1"/></Size>  <!-- 440 instead of 1 -->
+                        <Size><AbsDimension x="1" y="1"/></Size>  <!-- Removing the width hard limit of 440 -->
                     </Frame>
                 </ScrollChild>
             </ScrollFrame>
@@ -131,7 +134,7 @@
     <!-- FILTER FRAME -->
     <Frame name="LFGHelperFilterFrame" parent="UIParent" hidden="true" enableMouse="true" movable="true">
         <FrameStrata>HIGH</FrameStrata>
-        <Size><AbsDimension x="600" y="400"/></Size>
+        <Size><AbsDimension x="575" y="475"/></Size>
         <Anchors>
             <Anchor point="CENTER"/>
         </Anchors>
@@ -145,8 +148,8 @@
         <Scripts>
             <OnLoad>
                 this:RegisterForDrag("LeftButton")
-                this:SetWidth(550)
-                this:SetHeight(450)
+                this:SetWidth(575)
+                this:SetHeight(475)
             </OnLoad>
             <OnMouseDown>
                 if arg1 == "LeftButton" then
